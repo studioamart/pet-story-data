@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "version": 1,
+  "app": "pet-story",
+  "updated": "2026-06-23",
+  "petTypes": [
+    {
+      "type": "dog",
+      "label": "Dog",
+      "dataModel": "taskTemplate",
+      "url": "https://support-teamam.github.io/petstory-data/data/dog.json",
+      "taskCount": 21,
+      "lifeStages": [
+        "puppy",
+        "adult",
+        "senior"
+      ]
+    },
+    {
+      "type": "cat",
+      "label": "Cat",
+      "dataModel": "taskTemplate",
+      "url": "https://support-teamam.github.io/petstory-data/data/cat.json",
+      "taskCount": 18,
+      "lifeStages": [
+        "kitten",
+        "adult",
+        "senior"
+      ]
+    }
+  ]
+}
