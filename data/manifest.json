@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "version": 3,
+  "version": 4,
   "url": "https://studioamart.github.io/pet-story-data/data/pup-tasks.json",
-  "sha256": "2c2aaa8db07dfbbb8390111ee2b759d8b0f6d1c2435d033e44340b43c421bb78",
+  "sha256": "e5b94255cf4d84f35ffa3e4da9884e2b1704c994e1bfb12bc38536158d9e8f5e",
   "taskCount": 39,
-  "generatedAt": "2026-08-03T21:39:55.240Z"
+  "generatedAt": "2026-08-03T22:34:51.233Z"
 }

@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": 3,
+ "version": 4,
  "tasks": [
   {
    "id": "vax-puppy-series",
@@ -198,7 +198,7 @@
    "appliesTo": [
     "adult"
    ],
-   "description": "Annual head-to-tail checkup: weight, teeth, heart, joints, and a baseline for catching problems early.",
+   "description": "General annual checkup estimate for weight, teeth, heart, joints, and an overall health baseline; confirm timing with a veterinarian.",
    "species": "dog"
   },
   {
@@ -575,7 +575,7 @@
    "appliesTo": [
     "senior"
    ],
-   "description": "Twice-yearly exams for cats ~10+; catches kidney, thyroid, and dental disease early.",
+   "description": "General twice-yearly exam estimate for older cats to review kidney, thyroid, dental, and overall health; confirm timing with a veterinarian.",
    "species": "cat"
   },
   {
