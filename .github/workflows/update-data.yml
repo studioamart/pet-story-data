@@ -1,4 +1,4 @@
-name: Update Pup Story task data
+name: Update Pet Story task data
 
 # Refreshes data/manifest.json whenever the dataset changes, and on a quarterly
 # cadence. The manifest version + checksum are kept correct and committed here

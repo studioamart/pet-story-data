@@ -1,32 +1,46 @@
-# pupstory-data
+# pet-story-data
 
-Public dataset for **Pup Story** (Team AM): dog-care task templates with
-intervals and typical cost ranges, served via GitHub Pages so shipped apps can
-fetch updates without an App Store release.
+Public dataset for **Pet Story** by Studio AM: dog-and-cat care task templates
+with intervals and typical cost ranges, served through GitHub Pages so shipped
+apps can fetch vetted updates without an App Store release.
 
-- `data/pup-tasks.json` — the dataset (schema 1). Systems: dental, grooming, parasite, vaccines, vet. Applicability
-  by life stage: adult / puppy / senior.
+- `data/pup-tasks.json` — the schema-1 dataset. Categories: dental, grooming,
+  parasite, vaccines, and vet. It covers dog stages puppy/adult/senior and cat
+  stages kitten/adult/senior.
 - `data/manifest.json` — version + sha256, rebuilt by CI (`scripts/build-manifest.mjs`)
   on every data change.
 
 ## How updates reach users
 
-The app ships this data **bundled** (v1). At runtime it reads
-`data/manifest.json`; when the remote `version` is higher than the bundled one
-and the `schema` is supported, it downloads `pup-tasks.json` and verifies the
-`sha256`. Edit the dataset → push → CI bumps the manifest → users fetch the
-latest on next check. No app release required.
+The app ships 39 tasks as bundled version 2. At runtime it reads
+`data/manifest.json` and only considers a remote version above both the bundled
+and cached versions. Before activation, the app validates unique IDs, species,
+life stages, categories, intervals, costs, required coverage, and exact manifest
+count. Invalid or incomplete data never replaces the offline bundle.
+
+To publish an update:
+
+1. Edit `data/pup-tasks.json` and increment its integer `version`.
+2. Run `node scripts/build-manifest.mjs`.
+3. Review both files, then commit them together.
+
+The builder applies the same structural contract, rejects a changed dataset
+without a version bump, and writes the checksum and canonical
+`studioamart.github.io/pet-story-data` URL. The checksum is publication metadata;
+current app builds rely on HTTPS plus strict structural validation.
 
 ## Honesty contract
 
-Intervals are **standard canine-care recommendations, not veterinary advice**. The app presents them as such. Your veterinarian and your dog's individual needs take precedence; corrections are welcome via issues.
+Intervals are **general dog-and-cat care estimates, not veterinary advice**. The
+app presents them as such. Your veterinarian and your pet's individual needs
+take precedence; corrections are welcome via issues.
 
 ## Consumers
 
-- The Pup Story iOS app (v1 ships this data bundled; over-the-air updates read
+- The Pet Story iOS app (version 2 ships bundled; over-the-air updates read
   `data/manifest.json`).
 
-Sibling repo: [homestory-data](https://github.com/support-teamam/homestory-data).
+Sibling repo: [home-story-data](https://github.com/studioamart/home-story-data).
 
 ## Disclaimer
 
@@ -37,7 +51,7 @@ data, and some descriptions are produced with the help of automated (AI) tools.
 
 It is **not** professional, medical, veterinary, or manufacturer advice. Always
 verify against your veterinarian (this is not veterinary advice) before acting. The data is provided "as is", without
-warranty of any kind, and you use it at your own risk. Team AM is not affiliated
+warranty of any kind, and you use it at your own risk. Studio AM is not affiliated
 with any manufacturer or brand referenced.
 
-Full terms: https://teamam.org/terms
+Full terms: https://studioam.art/terms
